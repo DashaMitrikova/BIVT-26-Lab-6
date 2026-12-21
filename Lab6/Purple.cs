@@ -85,7 +85,7 @@ namespace Lab6
         private string FormatArticle(char[] symbols)
         {
             string text = System.Text.RegularExpressions.Regex.Replace(new string(symbols), @"\s+\z", "");
-            return System.Text.RegularExpressions.Regex.Replace(text, @"([.!?]+)\s*(?=[^.!?\s])", "$1" + Environment.NewLine);
+            return System.Text.RegularExpressions.Regex.Replace(text, @"((?:[!?]|(?<!\d)\.|\.(?!\d))+)\s*(?=[^.!?\s])", "$1" + Environment.NewLine);
         }
 
         private string LowerWord(string word)
@@ -272,4 +272,3 @@ namespace Lab6
         }
     }
 }
-
